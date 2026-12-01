@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -48,13 +49,21 @@ func run(input string, part int) int {
 			}
 			ranges = append(ranges, r)
 		} else {
-			ingred, _ := strconv.Atoi(line)
-			for _, r := range ranges {
-				if ingred >= r.Low && ingred <= r.High {
-					sum++
-					break
+			if part == 1 {
+				ingred, _ := strconv.Atoi(line)
+				for _, r := range ranges {
+					if ingred >= r.Low && ingred <= r.High {
+						sum++
+						break
+					}
 				}
+			} else {
+				sort.Slice(ranges, func(i, j int) bool {
+					return ranges[i].Low < ranges[j].High
+				})
+				break
 			}
+
 		}
 	}
 
